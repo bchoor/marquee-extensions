@@ -14,8 +14,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/bchoor/marquee-plugins-public/internal/dl"
-	"github.com/bchoor/marquee-plugins-public/internal/kit"
+	"github.com/bchoor/marquee-plugins/internal/dl"
+	"github.com/bchoor/marquee-plugins/internal/kit"
 )
 
 type server struct {

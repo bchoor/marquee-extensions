@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/bchoor/marquee-plugins-public/internal/kit"
-	"github.com/bchoor/marquee-plugins-public/internal/rank"
+	"github.com/bchoor/marquee-plugins/internal/kit"
+	"github.com/bchoor/marquee-plugins/internal/rank"
 )
 
 // Err is an error with the HTTP status to answer. Upstream is the status the

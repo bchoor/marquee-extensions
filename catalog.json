@@ -1,6 +1,6 @@
 {
   "api": 1,
-  "repo": "https://github.com/bchoor/marquee-plugins-public",
+  "repo": "https://github.com/bchoor/marquee-plugins",
   "plugins": [
     {
       "id": "torbox",
@@ -15,9 +15,9 @@
       ],
       "send": true,
       "source": {
-        "repo": "https://github.com/bchoor/marquee-plugins-public",
+        "repo": "https://github.com/bchoor/marquee-plugins",
         "path": "torbox",
-        "git": "https://github.com/bchoor/marquee-plugins-public.git"
+        "git": "https://github.com/bchoor/marquee-plugins.git"
       },
       "env": [
         "TORBOX_API_KEY",
@@ -29,7 +29,7 @@
       ],
       "default_listen": ":8100",
       "run": {
-        "go": "go run github.com/bchoor/marquee-plugins-public/torbox@latest",
+        "go": "go run github.com/bchoor/marquee-plugins/torbox@latest",
         "docker": "docker build --build-arg PLUGIN=torbox -t marquee-plugin-torbox ."
       }
     },
@@ -45,9 +45,9 @@
       ],
       "send": true,
       "source": {
-        "repo": "https://github.com/bchoor/marquee-plugins-public",
+        "repo": "https://github.com/bchoor/marquee-plugins",
         "path": "radarr",
-        "git": "https://github.com/bchoor/marquee-plugins-public.git"
+        "git": "https://github.com/bchoor/marquee-plugins.git"
       },
       "env": [
         "RADARR_URL",
@@ -57,7 +57,7 @@
       ],
       "default_listen": ":8101",
       "run": {
-        "go": "go run github.com/bchoor/marquee-plugins-public/radarr@latest",
+        "go": "go run github.com/bchoor/marquee-plugins/radarr@latest",
         "docker": "docker build --build-arg PLUGIN=radarr -t marquee-plugin-radarr ."
       }
     },
@@ -73,9 +73,9 @@
       ],
       "send": false,
       "source": {
-        "repo": "https://github.com/bchoor/marquee-plugins-public",
+        "repo": "https://github.com/bchoor/marquee-plugins",
         "path": "sonarr",
-        "git": "https://github.com/bchoor/marquee-plugins-public.git"
+        "git": "https://github.com/bchoor/marquee-plugins.git"
       },
       "env": [
         "SONARR_URL",
@@ -85,7 +85,7 @@
       ],
       "default_listen": ":8102",
       "run": {
-        "go": "go run github.com/bchoor/marquee-plugins-public/sonarr@latest",
+        "go": "go run github.com/bchoor/marquee-plugins/sonarr@latest",
         "docker": "docker build --build-arg PLUGIN=sonarr -t marquee-plugin-sonarr ."
       }
     },
@@ -103,9 +103,9 @@
       ],
       "send": false,
       "source": {
-        "repo": "https://github.com/bchoor/marquee-plugins-public",
+        "repo": "https://github.com/bchoor/marquee-plugins",
         "path": "sportarr",
-        "git": "https://github.com/bchoor/marquee-plugins-public.git"
+        "git": "https://github.com/bchoor/marquee-plugins.git"
       },
       "env": [
         "SPORTARR_URL",
@@ -118,7 +118,7 @@
       ],
       "default_listen": ":8103",
       "run": {
-        "go": "go run github.com/bchoor/marquee-plugins-public/sportarr@latest",
+        "go": "go run github.com/bchoor/marquee-plugins/sportarr@latest",
         "docker": "docker build --build-arg PLUGIN=sportarr -t marquee-plugin-sportarr ."
       }
     }

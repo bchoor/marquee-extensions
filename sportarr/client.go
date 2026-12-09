@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/bchoor/marquee-plugins-public/internal/arr"
-	"github.com/bchoor/marquee-plugins-public/internal/dl"
-	"github.com/bchoor/marquee-plugins-public/internal/rank"
+	"github.com/bchoor/marquee-plugins/internal/arr"
+	"github.com/bchoor/marquee-plugins/internal/dl"
+	"github.com/bchoor/marquee-plugins/internal/rank"
 )
 
 // event is the part of the event record we use.
