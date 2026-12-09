@@ -1,4 +1,4 @@
-# marquee-plugins-public
+# marquee-plugins
 
 Public plugins for [marquee-server](https://github.com/bchoor/marquee-server). Each plugin is a small HTTP service, written in Go with the standard library only, that answers marquee-server's plugin contract (`GET /manifest` plus the routes of the capabilities it lists).
 
@@ -9,7 +9,7 @@ Public plugins for [marquee-server](https://github.com/bchoor/marquee-server). E
 1. Run the plugin where marquee-server can reach it (see the plugin's own README for its environment variables):
 
    ```sh
-   go run github.com/bchoor/marquee-plugins-public/<id>@latest
+   go run github.com/bchoor/marquee-plugins/<id>@latest
    ```
 
    or build the container, choosing the plugin with the `PLUGIN` build argument:

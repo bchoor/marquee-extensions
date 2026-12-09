@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bchoor/marquee-plugins-public/internal/dl"
+	"github.com/bchoor/marquee-plugins/internal/dl"
 )
 
 // Client is one server. A nil Client means the plugin is not configured.

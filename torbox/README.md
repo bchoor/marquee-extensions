@@ -3,7 +3,7 @@
 Download plugin for a cloud torrent account (TorBox). Shows how far the account has got with a torrent, cancels it, and sends a stream's torrent to the account.
 
 ```sh
-TORBOX_API_KEY=<key> go run ./torbox        # or go run github.com/bchoor/marquee-plugins-public/torbox@latest
+TORBOX_API_KEY=<key> go run ./torbox        # or go run github.com/bchoor/marquee-plugins/torbox@latest
 ```
 
 ## Environment
