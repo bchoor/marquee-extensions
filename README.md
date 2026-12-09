@@ -40,4 +40,4 @@ Go standard library only, no unit tests (verify live), hosts but never tokens or
 
 ## Licence
 
-PolyForm Noncommercial 1.0.0, see `LICENSE`.
+GPL-3.0-or-later, as marquee-server, see `LICENSE`.

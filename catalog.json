@@ -1,0 +1,126 @@
+{
+  "api": 1,
+  "repo": "https://github.com/bchoor/marquee-plugins-public",
+  "plugins": [
+    {
+      "id": "torbox",
+      "name": "Cloud download",
+      "description": "Cloud torrent account: queue progress by info-hash, cancel, and send a stream's torrent.",
+      "kinds": [
+        "movie",
+        "episode"
+      ],
+      "capabilities": [
+        "download"
+      ],
+      "send": true,
+      "source": {
+        "repo": "https://github.com/bchoor/marquee-plugins-public",
+        "path": "torbox",
+        "git": "https://github.com/bchoor/marquee-plugins-public.git"
+      },
+      "env": [
+        "TORBOX_API_KEY",
+        "TORBOX_URL",
+        "TORBOX_NOSEED_AFTER",
+        "TORBOX_DISPLAY_NAME",
+        "PLUGIN_LISTEN",
+        "MARQUEE_PLUGIN_TOKEN"
+      ],
+      "default_listen": ":8100",
+      "run": {
+        "go": "go run github.com/bchoor/marquee-plugins-public/torbox@latest",
+        "docker": "docker build --build-arg PLUGIN=torbox -t marquee-plugin-torbox ."
+      }
+    },
+    {
+      "id": "radarr",
+      "name": "Movie downloads",
+      "description": "Movies: ranked releases from every indexer, grab, send a torrent, queue, cancel, remove, webhook events.",
+      "kinds": [
+        "movie"
+      ],
+      "capabilities": [
+        "download"
+      ],
+      "send": true,
+      "source": {
+        "repo": "https://github.com/bchoor/marquee-plugins-public",
+        "path": "radarr",
+        "git": "https://github.com/bchoor/marquee-plugins-public.git"
+      },
+      "env": [
+        "RADARR_URL",
+        "RADARR_API_KEY",
+        "PLUGIN_LISTEN",
+        "MARQUEE_PLUGIN_TOKEN"
+      ],
+      "default_listen": ":8101",
+      "run": {
+        "go": "go run github.com/bchoor/marquee-plugins-public/radarr@latest",
+        "docker": "docker build --build-arg PLUGIN=radarr -t marquee-plugin-radarr ."
+      }
+    },
+    {
+      "id": "sonarr",
+      "name": "Episode downloads",
+      "description": "TV episodes: ranked releases, grab, queue, cancel.",
+      "kinds": [
+        "episode"
+      ],
+      "capabilities": [
+        "download"
+      ],
+      "send": false,
+      "source": {
+        "repo": "https://github.com/bchoor/marquee-plugins-public",
+        "path": "sonarr",
+        "git": "https://github.com/bchoor/marquee-plugins-public.git"
+      },
+      "env": [
+        "SONARR_URL",
+        "SONARR_API_KEY",
+        "PLUGIN_LISTEN",
+        "MARQUEE_PLUGIN_TOKEN"
+      ],
+      "default_listen": ":8102",
+      "run": {
+        "go": "go run github.com/bchoor/marquee-plugins-public/sonarr@latest",
+        "docker": "docker build --build-arg PLUGIN=sonarr -t marquee-plugin-sonarr ."
+      }
+    },
+    {
+      "id": "sportarr",
+      "name": "Sports downloads",
+      "description": "Sports events: ranked releases, grab, queue, cancel; replays played through a streaming mount.",
+      "kinds": [
+        "event"
+      ],
+      "capabilities": [
+        "download",
+        "stream",
+        "catalog"
+      ],
+      "send": false,
+      "source": {
+        "repo": "https://github.com/bchoor/marquee-plugins-public",
+        "path": "sportarr",
+        "git": "https://github.com/bchoor/marquee-plugins-public.git"
+      },
+      "env": [
+        "SPORTARR_URL",
+        "SPORTARR_API_KEY",
+        "ALTMOUNT_URL",
+        "ALTMOUNT_DOWNLOAD_KEY",
+        "ALTMOUNT_NZB_HOST",
+        "PLUGIN_LISTEN",
+        "MARQUEE_PLUGIN_TOKEN"
+      ],
+      "default_listen": ":8103",
+      "run": {
+        "go": "go run github.com/bchoor/marquee-plugins-public/sportarr@latest",
+        "docker": "docker build --build-arg PLUGIN=sportarr -t marquee-plugin-sportarr ."
+      }
+    }
+  ]
+}

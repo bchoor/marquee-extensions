@@ -7,5 +7,5 @@
 - **Secrets only from environment variables**, named in each plugin's README. Never committed: not in code, docs, examples, the Dockerfile or `catalog.json`; examples use placeholders.
 - **Neutral field names.** Nothing a plugin answers and the app shows may carry a protocol or service word. A release's `source` field may carry an indexer's display name as data.
 - **Public repo.** Nothing from the private marquee-plugins repo may be copied in.
-- **PolyForm Noncommercial 1.0.0** for all code (see LICENSE).
+- **GPL-3.0-or-later** for all code, as marquee-server (see LICENSE). The plugins are ported from marquee-server's own code.
 - Check each plugin's token handling: when `MARQUEE_PLUGIN_TOKEN` is set, every route refuses a call without a matching `X-Marquee-Plugin-Token`.
