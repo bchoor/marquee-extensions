@@ -1,0 +1,16 @@
+# built plugins
+/bin/
+*.exe
+*.test
+*.out
+
+# secrets and local config: never committed
+.env
+*.env
+*.key
+*.pem
+
+# editors and OS
+.idea/
+.vscode/
+.DS_Store
