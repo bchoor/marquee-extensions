@@ -1,6 +1,6 @@
 // Package rank reads an indexer's release name (resolution, picture, sound,
 // kind, size) and ranks releases best first, the way the Marquee app ranks
-// sources. Shared by the radarr, sonarr and sportarr plugins.
+// sources. Shared by the radarr, sonarr and sportarr extensions.
 package rank
 
 import (

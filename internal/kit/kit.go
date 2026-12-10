@@ -1,4 +1,4 @@
-// Package kit is the little every plugin shares: listen address, the shared
+// Package kit is the little every extension shares: listen address, the shared
 // token check, JSON answers, and logging that never carries a path or query
 // (those can hold tokens and stream URLs).
 package kit
@@ -63,24 +63,33 @@ type statusWriter struct {
 
 func (s *statusWriter) WriteHeader(c int) { s.status = c; s.ResponseWriter.WriteHeader(c) }
 
-// Run serves mux on PLUGIN_LISTEN (default defaultAddr). With MARQUEE_PLUGIN_TOKEN
-// set, a call without that value in X-Marquee-Plugin-Token is refused with 401.
+// Run serves mux on EXTENSION_LISTEN (default defaultAddr). With MARQUEE_EXTENSION_TOKEN
+// set, a call without that value in X-Marquee-Extension-Token is refused with 401.
 // Anything the mux has no route for answers a JSON 404.
 func Run(name, defaultAddr string, log *slog.Logger, mux *http.ServeMux) {
-	addr := Env("PLUGIN_LISTEN", defaultAddr)
-	token := os.Getenv("MARQUEE_PLUGIN_TOKEN")
+	// PLUGIN_LISTEN is the name before the rename, read for one more release. It is checked first: the image sets
+	// EXTENSION_LISTEN as a default, so a run that still passes the old name means it.
+	addr := Env("PLUGIN_LISTEN", Env("EXTENSION_LISTEN", defaultAddr))
+	token := os.Getenv("MARQUEE_EXTENSION_TOKEN")
+	if token == "" {
+		token = os.Getenv("MARQUEE_PLUGIN_TOKEN") // ditto
+	}
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { Fail(w, http.StatusNotFound, "not found") })
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		sw := &statusWriter{ResponseWriter: w, status: 200}
-		if token != "" && subtle.ConstantTimeCompare([]byte(r.Header.Get("X-Marquee-Plugin-Token")), []byte(token)) != 1 {
-			Fail(sw, http.StatusUnauthorized, "plugin token")
+		got := r.Header.Get("X-Marquee-Extension-Token")
+		if got == "" {
+			got = r.Header.Get("X-Marquee-Plugin-Token") // a server from before the rename sends this one
+		}
+		if token != "" && subtle.ConstantTimeCompare([]byte(got), []byte(token)) != 1 {
+			Fail(sw, http.StatusUnauthorized, "extension token")
 		} else {
 			mux.ServeHTTP(sw, r)
 		}
-		log.Info("call", "plugin", name, "method", r.Method, "status", sw.status, "ms", time.Since(start).Milliseconds())
+		log.Info("call", "extension", name, "method", r.Method, "status", sw.status, "ms", time.Since(start).Milliseconds())
 	})
-	log.Info("listening", "plugin", name, "addr", addr, "token", token != "")
+	log.Info("listening", "extension", name, "addr", addr, "token", token != "")
 	srv := &http.Server{Addr: addr, Handler: h, ReadHeaderTimeout: 10 * time.Second}
 	if err := srv.ListenAndServe(); err != nil {
 		log.Error("listen", "err", err)
@@ -88,5 +97,5 @@ func Run(name, defaultAddr string, log *slog.Logger, mux *http.ServeMux) {
 	}
 }
 
-// NewLog is the plugin's logger: text on stderr.
+// NewLog is the extension's logger: text on stderr.
 func NewLog() *slog.Logger { return slog.New(slog.NewTextHandler(os.Stderr, nil)) }

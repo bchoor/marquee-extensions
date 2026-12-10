@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bchoor/marquee-plugins/internal/arr"
-	"github.com/bchoor/marquee-plugins/internal/dl"
-	"github.com/bchoor/marquee-plugins/internal/rank"
+	"github.com/bchoor/marquee-extensions/internal/arr"
+	"github.com/bchoor/marquee-extensions/internal/dl"
+	"github.com/bchoor/marquee-extensions/internal/rank"
 )
 
 // movie is the part of the movie record we use.
@@ -22,7 +22,7 @@ type movie struct {
 	Monitored bool   `json:"monitored"`
 }
 
-// tagLabel marks the films this plugin added, so a cancel can take them out again.
+// tagLabel marks the films this extension added, so a cancel can take them out again.
 const tagLabel = "marquee"
 
 // find returns the film held for a TMDB id, without adding it or searching; ID is 0 when there is none.
@@ -156,7 +156,7 @@ func releases(ctx context.Context, c *arr.Client, movieID int) ([]dl.Release, er
 func grab(ctx context.Context, c *arr.Client, movieID int, releaseID string) (client string, err error) {
 	indexer, protocol, guid, ok := dl.ParseReleaseID(releaseID)
 	if !ok {
-		return "", dl.E(400, "release is not one this plugin listed")
+		return "", dl.E(400, "release is not one this extension listed")
 	}
 	err = c.Call(ctx, "POST", "/release", map[string]any{"guid": guid, "indexerId": indexer, "movieId": movieID}, nil, true)
 	if err != nil {
@@ -322,7 +322,7 @@ func cancel(ctx context.Context, c *arr.Client, movieID int) (bool, error) {
 }
 
 // settle stops the film being fetched again by itself once its download is cancelled: a
-// film with no file that this plugin added goes, any other one is left unmonitored. A film
+// film with no file that this extension added goes, any other one is left unmonitored. A film
 // with a file is left as it is.
 func settle(ctx context.Context, c *arr.Client, movieID int) {
 	var m map[string]any
