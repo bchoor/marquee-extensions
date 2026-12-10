@@ -1,7 +1,7 @@
 {
   "api": 1,
-  "repo": "https://github.com/bchoor/marquee-plugins",
-  "plugins": [
+  "repo": "https://github.com/bchoor/marquee-extensions",
+  "extensions": [
     {
       "id": "torbox",
       "name": "Cloud download",
@@ -15,22 +15,22 @@
       ],
       "send": true,
       "source": {
-        "repo": "https://github.com/bchoor/marquee-plugins",
+        "repo": "https://github.com/bchoor/marquee-extensions",
         "path": "torbox",
-        "git": "https://github.com/bchoor/marquee-plugins.git"
+        "git": "https://github.com/bchoor/marquee-extensions.git"
       },
       "env": [
         "TORBOX_API_KEY",
         "TORBOX_URL",
         "TORBOX_NOSEED_AFTER",
         "TORBOX_DISPLAY_NAME",
-        "PLUGIN_LISTEN",
-        "MARQUEE_PLUGIN_TOKEN"
+        "EXTENSION_LISTEN",
+        "MARQUEE_EXTENSION_TOKEN"
       ],
       "default_listen": ":8100",
       "run": {
-        "go": "go run github.com/bchoor/marquee-plugins/torbox@latest",
-        "docker": "docker build --build-arg PLUGIN=torbox -t marquee-plugin-torbox ."
+        "go": "go run github.com/bchoor/marquee-extensions/torbox@latest",
+        "docker": "docker build --build-arg EXTENSION=torbox -t marquee-extension-torbox ."
       }
     },
     {
@@ -45,20 +45,20 @@
       ],
       "send": true,
       "source": {
-        "repo": "https://github.com/bchoor/marquee-plugins",
+        "repo": "https://github.com/bchoor/marquee-extensions",
         "path": "radarr",
-        "git": "https://github.com/bchoor/marquee-plugins.git"
+        "git": "https://github.com/bchoor/marquee-extensions.git"
       },
       "env": [
         "RADARR_URL",
         "RADARR_API_KEY",
-        "PLUGIN_LISTEN",
-        "MARQUEE_PLUGIN_TOKEN"
+        "EXTENSION_LISTEN",
+        "MARQUEE_EXTENSION_TOKEN"
       ],
       "default_listen": ":8101",
       "run": {
-        "go": "go run github.com/bchoor/marquee-plugins/radarr@latest",
-        "docker": "docker build --build-arg PLUGIN=radarr -t marquee-plugin-radarr ."
+        "go": "go run github.com/bchoor/marquee-extensions/radarr@latest",
+        "docker": "docker build --build-arg EXTENSION=radarr -t marquee-extension-radarr ."
       }
     },
     {
@@ -73,20 +73,20 @@
       ],
       "send": false,
       "source": {
-        "repo": "https://github.com/bchoor/marquee-plugins",
+        "repo": "https://github.com/bchoor/marquee-extensions",
         "path": "sonarr",
-        "git": "https://github.com/bchoor/marquee-plugins.git"
+        "git": "https://github.com/bchoor/marquee-extensions.git"
       },
       "env": [
         "SONARR_URL",
         "SONARR_API_KEY",
-        "PLUGIN_LISTEN",
-        "MARQUEE_PLUGIN_TOKEN"
+        "EXTENSION_LISTEN",
+        "MARQUEE_EXTENSION_TOKEN"
       ],
       "default_listen": ":8102",
       "run": {
-        "go": "go run github.com/bchoor/marquee-plugins/sonarr@latest",
-        "docker": "docker build --build-arg PLUGIN=sonarr -t marquee-plugin-sonarr ."
+        "go": "go run github.com/bchoor/marquee-extensions/sonarr@latest",
+        "docker": "docker build --build-arg EXTENSION=sonarr -t marquee-extension-sonarr ."
       }
     },
     {
@@ -103,9 +103,9 @@
       ],
       "send": false,
       "source": {
-        "repo": "https://github.com/bchoor/marquee-plugins",
+        "repo": "https://github.com/bchoor/marquee-extensions",
         "path": "sportarr",
-        "git": "https://github.com/bchoor/marquee-plugins.git"
+        "git": "https://github.com/bchoor/marquee-extensions.git"
       },
       "env": [
         "SPORTARR_URL",
@@ -113,13 +113,13 @@
         "ALTMOUNT_URL",
         "ALTMOUNT_DOWNLOAD_KEY",
         "ALTMOUNT_NZB_HOST",
-        "PLUGIN_LISTEN",
-        "MARQUEE_PLUGIN_TOKEN"
+        "EXTENSION_LISTEN",
+        "MARQUEE_EXTENSION_TOKEN"
       ],
       "default_listen": ":8103",
       "run": {
-        "go": "go run github.com/bchoor/marquee-plugins/sportarr@latest",
-        "docker": "docker build --build-arg PLUGIN=sportarr -t marquee-plugin-sportarr ."
+        "go": "go run github.com/bchoor/marquee-extensions/sportarr@latest",
+        "docker": "docker build --build-arg EXTENSION=sportarr -t marquee-extension-sportarr ."
       }
     }
   ]

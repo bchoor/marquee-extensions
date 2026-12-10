@@ -1,6 +1,6 @@
 # sportarr
 
-Plugin for sports events. As a download plugin it finds the event for an app event (league prefix, day, name), lists that event's releases from every indexer (ranked like films'), grabs one exact release and reads the queue. With a streaming mount configured it also answers `stream` and `catalog/item`, so a replay can be played straight from usenet through the mount, from the same releases.
+Extension for sports events. As a download extension it finds the event for an app event (league prefix, day, name), lists that event's releases from every indexer (ranked like films'), grabs one exact release and reads the queue. With a streaming mount configured it also answers `stream` and `catalog/item`, so a replay can be played straight from usenet through the mount, from the same releases.
 
 ```sh
 SPORTARR_URL=http://host:port SPORTARR_API_KEY=<key> go run ./sportarr
@@ -15,8 +15,8 @@ SPORTARR_URL=http://host:port SPORTARR_API_KEY=<key> go run ./sportarr
 | `ALTMOUNT_URL` | The streaming mount's base URL. With `ALTMOUNT_DOWNLOAD_KEY` it turns `stream` and `catalog` on (the manifest lists them only then). |
 | `ALTMOUNT_DOWNLOAD_KEY` | The mount's key. It is part of every play link: those links are never logged. |
 | `ALTMOUNT_NZB_HOST` | Optional. Replaces a literal private IP in an NZB link with this name, keeping the port (the mount refuses IPs, accepts names). |
-| `PLUGIN_LISTEN` | Listen address. Default `:8103`. |
-| `MARQUEE_PLUGIN_TOKEN` | When set, every call must send it as `X-Marquee-Plugin-Token`. |
+| `EXTENSION_LISTEN` | Listen address. Default `:8103`. |
+| `MARQUEE_EXTENSION_TOKEN` | When set, every call must send it as `X-Marquee-Extension-Token`. |
 
 ## Manifest
 
@@ -43,6 +43,6 @@ The item id is Sportarr's event id.
 | `GET /stream/{event id}` | the best usenet release, played through the mount: `{"manifest_url":<play link>,"manifest_type":"file","headers":{},"drm":null,"subtitles":[],"resume_s":0,"live":false,"title","size","alternatives":[{"title","url","size","quality","source"}]}`. The search takes a while; it is shared by callers and kept for 10 minutes. 404 when no usenet release matches. |
 | `GET /catalog/item/{event id}` | `{"id","type":"movie","title","description":<league>,"air_date","year"}` |
 
-`manifest_type` is `file` because the mount serves a plain file, not a DASH or HLS manifest; the contract in `docs/plugins.md` lists only `dash` and `hls`. `alternatives` and `size` are additions to the contract's stream answer.
+`manifest_type` is `file` because the mount serves a plain file, not a DASH or HLS manifest; the contract in `docs/extensions.md` lists only `dash` and `hls`. `alternatives` and `size` are additions to the contract's stream answer.
 
 `send` is not offered (`"send":false`).

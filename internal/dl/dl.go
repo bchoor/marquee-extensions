@@ -1,5 +1,5 @@
 // Package dl holds the wire shapes of the `download` capability and the few
-// helpers every download plugin needs. Field names are neutral: no protocol and
+// helpers every download extension needs. Field names are neutral: no protocol and
 // no service word in anything the app shows.
 package dl
 
@@ -13,12 +13,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/bchoor/marquee-plugins/internal/kit"
-	"github.com/bchoor/marquee-plugins/internal/rank"
+	"github.com/bchoor/marquee-extensions/internal/kit"
+	"github.com/bchoor/marquee-extensions/internal/rank"
 )
 
 // Err is an error with the HTTP status to answer. Upstream is the status the
-// service behind the plugin gave, when it did.
+// service behind the extension gave, when it did.
 type Err struct {
 	Status   int
 	Upstream int

@@ -1,13 +1,15 @@
-# Builds any one plugin: docker build --build-arg PLUGIN=radarr -t marquee-plugin-radarr .
+# Builds any one extension: docker build --build-arg EXTENSION=radarr -t marquee-extension-radarr .
 FROM golang:1.24 AS build
+ARG EXTENSION
 ARG PLUGIN
 WORKDIR /src
 COPY . .
-RUN test -n "$PLUGIN" && test -d "./$PLUGIN" \
- && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/plugin "./$PLUGIN"
+# PLUGIN is the build argument from before the rename; read for one more release
+RUN id="${EXTENSION:-$PLUGIN}" && test -n "$id" && test -d "./$id" \
+ && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/extension "./$id"
 
 FROM gcr.io/distroless/static-debian12:nonroot
-COPY --from=build /out/plugin /plugin
-ENV PLUGIN_LISTEN=:8099
+COPY --from=build /out/extension /extension
+ENV EXTENSION_LISTEN=:8099
 EXPOSE 8099
-ENTRYPOINT ["/plugin"]
+ENTRYPOINT ["/extension"]

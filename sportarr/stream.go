@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/bchoor/marquee-plugins/internal/dl"
-	"github.com/bchoor/marquee-plugins/internal/kit"
+	"github.com/bchoor/marquee-extensions/internal/dl"
+	"github.com/bchoor/marquee-extensions/internal/kit"
 )
 
 // Sports replays streamed from usenet through a streaming mount. The mount lists streams

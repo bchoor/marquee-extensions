@@ -1,9 +1,9 @@
 # torbox
 
-Download plugin for a cloud torrent account (TorBox). Shows how far the account has got with a torrent, cancels it, and sends a stream's torrent to the account.
+Download extension for a cloud torrent account (TorBox). Shows how far the account has got with a torrent, cancels it, and sends a stream's torrent to the account.
 
 ```sh
-TORBOX_API_KEY=<key> go run ./torbox        # or go run github.com/bchoor/marquee-plugins/torbox@latest
+TORBOX_API_KEY=<key> go run ./torbox        # or go run github.com/bchoor/marquee-extensions/torbox@latest
 ```
 
 ## Environment
@@ -14,8 +14,8 @@ TORBOX_API_KEY=<key> go run ./torbox        # or go run github.com/bchoor/marque
 | `TORBOX_URL` | API base. Default `https://api.torbox.app` (set to point at a stand-in). |
 | `TORBOX_NOSEED_AFTER` | Go duration. A torrent nobody seeds is deleted after this long, counted from when it is first asked about with no seeds. Default `10m`. |
 | `TORBOX_DISPLAY_NAME` | The name `send` answers in `to`. Default `Cloud download`. |
-| `PLUGIN_LISTEN` | Listen address. Default `:8100`. |
-| `MARQUEE_PLUGIN_TOKEN` | When set, every call must send it as `X-Marquee-Plugin-Token`. |
+| `EXTENSION_LISTEN` | Listen address. Default `:8100`. |
+| `MARQUEE_EXTENSION_TOKEN` | When set, every call must send it as `X-Marquee-Extension-Token`. |
 
 ## Manifest
 

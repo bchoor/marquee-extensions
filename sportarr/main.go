@@ -1,11 +1,11 @@
-// Command sportarr is a marquee-server plugin for sports events. As a download
-// plugin it finds the event for an app event (league prefix, day, name), lists
+// Command sportarr is a marquee-server extension for sports events. As a download
+// extension it finds the event for an app event (league prefix, day, name), lists
 // that event's releases from every indexer (ranked like films'), grabs one exact
 // release and reads the queue. With ALTMOUNT_URL and ALTMOUNT_DOWNLOAD_KEY set it
 // also answers `stream` and `catalog/item` for replays played straight from
 // usenet through a streaming mount, built from the same releases.
 //
-//	SPORTARR_URL=http://host:port SPORTARR_API_KEY=... go run ./sportarr   (listens on :8103, or PLUGIN_LISTEN)
+//	SPORTARR_URL=http://host:port SPORTARR_API_KEY=... go run ./sportarr   (listens on :8103, or EXTENSION_LISTEN)
 package main
 
 import (
@@ -14,8 +14,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/bchoor/marquee-plugins/internal/dl"
-	"github.com/bchoor/marquee-plugins/internal/kit"
+	"github.com/bchoor/marquee-extensions/internal/dl"
+	"github.com/bchoor/marquee-extensions/internal/kit"
 )
 
 type server struct {
