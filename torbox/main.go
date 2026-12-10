@@ -1,10 +1,10 @@
-// Command torbox is a marquee-server download plugin for a cloud torrent
+// Command torbox is a marquee-server download extension for a cloud torrent
 // account: the queue by info-hash (progress, speed, seeds), cancel, and send a
 // stream's torrent to the account. A torrent that nobody seeds is deleted after
 // TORBOX_NOSEED_AFTER (default 10 minutes), counted from when it is first asked
 // about with no seeds.
 //
-//	TORBOX_API_KEY=... go run ./torbox      (listens on :8100, or PLUGIN_LISTEN)
+//	TORBOX_API_KEY=... go run ./torbox      (listens on :8100, or EXTENSION_LISTEN)
 package main
 
 import (
@@ -21,8 +21,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/bchoor/marquee-plugins/internal/dl"
-	"github.com/bchoor/marquee-plugins/internal/kit"
+	"github.com/bchoor/marquee-extensions/internal/dl"
+	"github.com/bchoor/marquee-extensions/internal/kit"
 )
 
 // torrent is one torrent on the account.

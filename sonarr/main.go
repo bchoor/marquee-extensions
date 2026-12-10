@@ -1,10 +1,10 @@
-// Command sonarr is a marquee-server download plugin for TV episodes. The app
+// Command sonarr is a marquee-server download extension for TV episodes. The app
 // names an episode by its series' IMDb (or TVDB) id, season and number; the
-// plugin finds the series (adding it unmonitored, nothing downloads), finds the
+// extension finds the series (adding it unmonitored, nothing downloads), finds the
 // episode, lists its releases from every indexer ranked like films', grabs one
 // exact release and reads the queue. Season packs are left out.
 //
-//	SONARR_URL=http://host:8989 SONARR_API_KEY=... go run ./sonarr   (listens on :8102, or PLUGIN_LISTEN)
+//	SONARR_URL=http://host:8989 SONARR_API_KEY=... go run ./sonarr   (listens on :8102, or EXTENSION_LISTEN)
 package main
 
 import (
@@ -16,10 +16,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/bchoor/marquee-plugins/internal/arr"
-	"github.com/bchoor/marquee-plugins/internal/dl"
-	"github.com/bchoor/marquee-plugins/internal/kit"
-	"github.com/bchoor/marquee-plugins/internal/rank"
+	"github.com/bchoor/marquee-extensions/internal/arr"
+	"github.com/bchoor/marquee-extensions/internal/dl"
+	"github.com/bchoor/marquee-extensions/internal/kit"
+	"github.com/bchoor/marquee-extensions/internal/rank"
 )
 
 type server struct {
@@ -291,7 +291,7 @@ func (s *server) grab(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(b.Item)
 	indexer, _, guid, ok := dl.ParseReleaseID(b.Release)
 	if err != nil || id <= 0 || !ok {
-		kit.Fail(w, 400, "item and a release this plugin listed are required")
+		kit.Fail(w, 400, "item and a release this extension listed are required")
 		return
 	}
 	if err := s.setMonitored(r.Context(), id, true); err != nil {

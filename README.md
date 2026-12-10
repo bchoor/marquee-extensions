@@ -1,31 +1,31 @@
-# marquee-plugins
+# marquee-extensions
 
-Public plugins for [marquee-server](https://github.com/bchoor/marquee-server). Each plugin is a small HTTP service, written in Go with the standard library only, that answers marquee-server's plugin contract (`GET /manifest` plus the routes of the capabilities it lists).
+Public extensions for [marquee-server](https://github.com/bchoor/marquee-server). Each extension is a small HTTP service, written in Go with the standard library only, that answers marquee-server's extension contract (`GET /manifest` plus the routes of the capabilities it lists).
 
-`catalog.json` at the root lists every plugin: id, name, description, kinds, capabilities, where its source lives and how to run it.
+`catalog.json` at the root lists every extension: id, name, description, kinds, capabilities, where its source lives and how to run it.
 
-## Install a plugin
+## Install an extension
 
-1. Run the plugin where marquee-server can reach it (see the plugin's own README for its environment variables):
-
-   ```sh
-   go run github.com/bchoor/marquee-plugins/<id>@latest
-   ```
-
-   or build the container, choosing the plugin with the `PLUGIN` build argument:
+1. Run the extension where marquee-server can reach it (see the extension's own README for its environment variables):
 
    ```sh
-   docker build --build-arg PLUGIN=<id> -t marquee-plugin-<id> .
-   docker run --rm -p 8099:8099 --env-file <id>.env marquee-plugin-<id>
+   go run github.com/bchoor/marquee-extensions/<id>@latest
    ```
 
-2. In marquee-server's admin page, open Settings, Plugins, give the plugin's base URL (for example `http://plugins.lan:8099`) and press Check, then Install. The plugin's manifest `id` must equal the id you install it under. Or set `MARQUEE_PLUGINS=<id>=<url>` and restart.
+   or build the container, choosing the extension with the `EXTENSION` build argument:
 
-3. Set `MARQUEE_EXTENSION_TOKEN` on the plugin to the value the server sends it (`MARQUEE_EXTENSION_TOKEN_<ID>` on the server, else its shared `MARQUEE_EXTENSION_TOKEN`). The plugin refuses any caller without it and does not start without one.
+   ```sh
+   docker build --build-arg EXTENSION=<id> -t marquee-extension-<id> .
+   docker run --rm -p 8099:8099 --env-file <id>.env marquee-extension-<id>
+   ```
 
-A plugin listens on `PLUGIN_LISTEN` (default differs per plugin, see its README).
+2. In marquee-server's admin page, open Settings, Extensions, give the extension's base URL (for example `http://extensions.lan:8099`) and press Check, then Install. The extension's manifest `id` must equal the id you install it under. Or set `MARQUEE_EXTENSIONS=<id>=<url>` and restart.
 
-## Plugins
+3. Set `MARQUEE_EXTENSION_TOKEN` on the extension to the value the server sends it (`MARQUEE_EXTENSION_TOKEN_<ID>` on the server, else its shared `MARQUEE_EXTENSION_TOKEN`). The extension refuses any caller without it and does not start without one.
+
+An extension listens on `EXTENSION_LISTEN` (default differs per extension, see its README).
+
+## Extensions
 
 | id | does |
 |---|---|

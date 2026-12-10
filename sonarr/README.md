@@ -1,6 +1,6 @@
 # sonarr
 
-Download plugin for TV episodes. The app names an episode by its series' IMDb (or TVDB) id, season and number; the plugin finds the series in Sonarr (adding it unmonitored, nothing downloads), finds the episode, lists its releases from every indexer ranked like films', grabs one exact release and reads the queue. Season packs are left out. Sonarr owns the download clients and the import.
+Download extension for TV episodes. The app names an episode by its series' IMDb (or TVDB) id, season and number; the extension finds the series in Sonarr (adding it unmonitored, nothing downloads), finds the episode, lists its releases from every indexer ranked like films', grabs one exact release and reads the queue. Season packs are left out. Sonarr owns the download clients and the import.
 
 ```sh
 SONARR_URL=http://host:8989 SONARR_API_KEY=<key> go run ./sonarr
@@ -12,8 +12,8 @@ SONARR_URL=http://host:8989 SONARR_API_KEY=<key> go run ./sonarr
 |---|---|
 | `SONARR_URL` | Sonarr's base URL. |
 | `SONARR_API_KEY` | Sonarr's API key (sent in a header, never logged). Without URL and key every download route answers 503. |
-| `PLUGIN_LISTEN` | Listen address. Default `:8102`. |
-| `MARQUEE_EXTENSION_TOKEN` | Required: every call must send it as `X-Marquee-Extension-Token`. Use the value the server sends this plugin (`MARQUEE_EXTENSION_TOKEN_<ID>` there, else its shared one). The older `MARQUEE_PLUGIN_TOKEN` and `X-Marquee-Plugin-Token` still work. Without a token the plugin will not start, unless `MARQUEE_EXTENSION_INSECURE=true`. |
+| `EXTENSION_LISTEN` | Listen address. Default `:8102`. |
+| `MARQUEE_EXTENSION_TOKEN` | Required: every call must send it as `X-Marquee-Extension-Token`. Use the value the server sends this extension (`MARQUEE_EXTENSION_TOKEN_<ID>` there, else its shared one). The older `MARQUEE_PLUGIN_TOKEN` and `X-Marquee-Plugin-Token` still work. Without a token the extension will not start, unless `MARQUEE_EXTENSION_INSECURE=true`. |
 
 ## Manifest
 

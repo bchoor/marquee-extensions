@@ -1,4 +1,4 @@
-// Package arr is the small HTTP client the radarr, sonarr and sportarr plugins
+// Package arr is the small HTTP client the radarr, sonarr and sportarr extensions
 // share: an API key in a header (never logged), JSON in and out, a slow client
 // for release searches that ask every indexer live, and the upstream's own
 // reason when it gives one.
@@ -14,10 +14,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bchoor/marquee-plugins/internal/dl"
+	"github.com/bchoor/marquee-extensions/internal/dl"
 )
 
-// Client is one server. A nil Client means the plugin is not configured.
+// Client is one server. A nil Client means the extension is not configured.
 type Client struct {
 	base, key, prefix string
 	http, slow        *http.Client

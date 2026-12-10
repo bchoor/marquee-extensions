@@ -1,4 +1,4 @@
-module github.com/bchoor/marquee-plugins
+module github.com/bchoor/marquee-extensions
 
 go 1.26.0
 

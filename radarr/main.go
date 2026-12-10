@@ -1,10 +1,10 @@
-// Command radarr is a marquee-server download plugin for movies: it finds a
+// Command radarr is a marquee-server download extension for movies: it finds a
 // film's releases from every indexer (ranked the way the Marquee app ranks
 // sources), grabs one exact release, sends a stream's torrent straight to the
 // torrent client, reads the queue, cancels, deletes files and removes the film.
 // The service behind it owns the download clients and the library import.
 //
-//	RADARR_URL=http://host:7878 RADARR_API_KEY=... go run ./radarr   (listens on :8101, or PLUGIN_LISTEN)
+//	RADARR_URL=http://host:7878 RADARR_API_KEY=... go run ./radarr   (listens on :8101, or EXTENSION_LISTEN)
 package main
 
 import (
@@ -14,9 +14,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/bchoor/marquee-plugins/internal/arr"
-	"github.com/bchoor/marquee-plugins/internal/dl"
-	"github.com/bchoor/marquee-plugins/internal/kit"
+	"github.com/bchoor/marquee-extensions/internal/arr"
+	"github.com/bchoor/marquee-extensions/internal/dl"
+	"github.com/bchoor/marquee-extensions/internal/kit"
 )
 
 type server struct {
@@ -206,7 +206,7 @@ func (s *server) queue(w http.ResponseWriter, r *http.Request) {
 }
 
 // cancel: DELETE /download/queue/{movie id}. Takes the film's downloads out of the queue and
-// the client, blocklisting them; a film this plugin added leaves, any other is unmonitored.
+// the client, blocklisting them; a film this extension added leaves, any other is unmonitored.
 func (s *server) cancel(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("key"))
 	if err != nil || id <= 0 {
