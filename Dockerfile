@@ -1,5 +1,5 @@
 # Builds any one plugin: docker build --build-arg PLUGIN=radarr -t marquee-plugin-radarr .
-FROM golang:1.24 AS build
+FROM golang:1.26 AS build
 ARG PLUGIN
 WORKDIR /src
 COPY . .

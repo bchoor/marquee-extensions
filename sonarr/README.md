@@ -13,7 +13,7 @@ SONARR_URL=http://host:8989 SONARR_API_KEY=<key> go run ./sonarr
 | `SONARR_URL` | Sonarr's base URL. |
 | `SONARR_API_KEY` | Sonarr's API key (sent in a header, never logged). Without URL and key every download route answers 503. |
 | `PLUGIN_LISTEN` | Listen address. Default `:8102`. |
-| `MARQUEE_PLUGIN_TOKEN` | When set, every call must send it as `X-Marquee-Plugin-Token`. |
+| `MARQUEE_EXTENSION_TOKEN` | Required: every call must send it as `X-Marquee-Extension-Token`. Use the value the server sends this plugin (`MARQUEE_EXTENSION_TOKEN_<ID>` there, else its shared one). The older `MARQUEE_PLUGIN_TOKEN` and `X-Marquee-Plugin-Token` still work. Without a token the plugin will not start, unless `MARQUEE_EXTENSION_INSECURE=true`. |
 
 ## Manifest
 

@@ -8,4 +8,4 @@
 - **Neutral field names.** Nothing a plugin answers and the app shows may carry a protocol or service word. A release's `source` field may carry an indexer's display name as data.
 - **Public repo.** Nothing from the private marquee-plugins-private repo may be copied in.
 - **GPL-3.0-or-later** for all code, as marquee-server (see LICENSE). The plugins are ported from marquee-server's own code.
-- Check each plugin's token handling: when `MARQUEE_PLUGIN_TOKEN` is set, every route refuses a call without a matching `X-Marquee-Plugin-Token`.
+- Check each plugin's token handling: a plugin will not start without `MARQUEE_EXTENSION_TOKEN` (or the older `MARQUEE_PLUGIN_TOKEN`), and every route refuses a call without a matching `X-Marquee-Extension-Token` (or `X-Marquee-Plugin-Token`).

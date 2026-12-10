@@ -15,7 +15,7 @@ TORBOX_API_KEY=<key> go run ./torbox        # or go run github.com/bchoor/marque
 | `TORBOX_NOSEED_AFTER` | Go duration. A torrent nobody seeds is deleted after this long, counted from when it is first asked about with no seeds. Default `10m`. |
 | `TORBOX_DISPLAY_NAME` | The name `send` answers in `to`. Default `Cloud download`. |
 | `PLUGIN_LISTEN` | Listen address. Default `:8100`. |
-| `MARQUEE_PLUGIN_TOKEN` | When set, every call must send it as `X-Marquee-Plugin-Token`. |
+| `MARQUEE_EXTENSION_TOKEN` | Required: every call must send it as `X-Marquee-Extension-Token`. Use the value the server sends this plugin (`MARQUEE_EXTENSION_TOKEN_<ID>` there, else its shared one). The older `MARQUEE_PLUGIN_TOKEN` and `X-Marquee-Plugin-Token` still work. Without a token the plugin will not start, unless `MARQUEE_EXTENSION_INSECURE=true`. |
 
 ## Manifest
 

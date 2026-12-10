@@ -21,7 +21,7 @@ Public plugins for [marquee-server](https://github.com/bchoor/marquee-server). E
 
 2. In marquee-server's admin page, open Settings, Plugins, give the plugin's base URL (for example `http://plugins.lan:8099`) and press Check, then Install. The plugin's manifest `id` must equal the id you install it under. Or set `MARQUEE_PLUGINS=<id>=<url>` and restart.
 
-3. Set `MARQUEE_PLUGIN_TOKEN` to the same value on the server and the plugin to make the plugin refuse any caller that does not send it as `X-Marquee-Plugin-Token`.
+3. Set `MARQUEE_EXTENSION_TOKEN` on the plugin to the value the server sends it (`MARQUEE_EXTENSION_TOKEN_<ID>` on the server, else its shared `MARQUEE_EXTENSION_TOKEN`). The plugin refuses any caller without it and does not start without one.
 
 A plugin listens on `PLUGIN_LISTEN` (default differs per plugin, see its README).
 

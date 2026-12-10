@@ -63,18 +63,28 @@ type statusWriter struct {
 
 func (s *statusWriter) WriteHeader(c int) { s.status = c; s.ResponseWriter.WriteHeader(c) }
 
-// Run serves mux on PLUGIN_LISTEN (default defaultAddr). With MARQUEE_PLUGIN_TOKEN
-// set, a call without that value in X-Marquee-Plugin-Token is refused with 401.
+// Run serves mux on PLUGIN_LISTEN (default defaultAddr). The token is MARQUEE_EXTENSION_TOKEN
+// (or the older MARQUEE_PLUGIN_TOKEN); a call without it in X-Marquee-Extension-Token (or the
+// older X-Marquee-Plugin-Token) is refused with 401. With no token set the plugin will not start,
+// unless MARQUEE_EXTENSION_INSECURE=true says it runs where nothing else can reach it.
 // Anything the mux has no route for answers a JSON 404.
 func Run(name, defaultAddr string, log *slog.Logger, mux *http.ServeMux) {
 	addr := Env("PLUGIN_LISTEN", defaultAddr)
-	token := os.Getenv("MARQUEE_PLUGIN_TOKEN")
+	token := Env("MARQUEE_EXTENSION_TOKEN", Env("MARQUEE_PLUGIN_TOKEN", ""))
+	if token == "" && !strings.EqualFold(Env("MARQUEE_EXTENSION_INSECURE", ""), "true") {
+		log.Error("no token: set MARQUEE_EXTENSION_TOKEN (the server sends the same value), or MARQUEE_EXTENSION_INSECURE=true", "plugin", name)
+		os.Exit(2)
+	}
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { Fail(w, http.StatusNotFound, "not found") })
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		sw := &statusWriter{ResponseWriter: w, status: 200}
-		if token != "" && subtle.ConstantTimeCompare([]byte(r.Header.Get("X-Marquee-Plugin-Token")), []byte(token)) != 1 {
-			Fail(sw, http.StatusUnauthorized, "plugin token")
+		got := r.Header.Get("X-Marquee-Extension-Token")
+		if got == "" {
+			got = r.Header.Get("X-Marquee-Plugin-Token")
+		}
+		if token != "" && subtle.ConstantTimeCompare([]byte(got), []byte(token)) != 1 {
+			Fail(sw, http.StatusUnauthorized, "extension token")
 		} else {
 			mux.ServeHTTP(sw, r)
 		}
