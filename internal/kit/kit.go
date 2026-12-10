@@ -63,16 +63,19 @@ type statusWriter struct {
 
 func (s *statusWriter) WriteHeader(c int) { s.status = c; s.ResponseWriter.WriteHeader(c) }
 
-// Run serves mux on EXTENSION_LISTEN (default defaultAddr). With MARQUEE_EXTENSION_TOKEN
-// set, a call without that value in X-Marquee-Extension-Token is refused with 401.
+// Run serves mux on EXTENSION_LISTEN (default defaultAddr). The token is MARQUEE_EXTENSION_TOKEN
+// (or the older MARQUEE_PLUGIN_TOKEN); a call without it in X-Marquee-Extension-Token (or the
+// older X-Marquee-Plugin-Token) is refused with 401. With no token set the extension will not start,
+// unless MARQUEE_EXTENSION_INSECURE=true says it runs where nothing else can reach it.
 // Anything the mux has no route for answers a JSON 404.
 func Run(name, defaultAddr string, log *slog.Logger, mux *http.ServeMux) {
 	// PLUGIN_LISTEN is the name before the rename, read for one more release. It is checked first: the image sets
 	// EXTENSION_LISTEN as a default, so a run that still passes the old name means it.
 	addr := Env("PLUGIN_LISTEN", Env("EXTENSION_LISTEN", defaultAddr))
-	token := os.Getenv("MARQUEE_EXTENSION_TOKEN")
-	if token == "" {
-		token = os.Getenv("MARQUEE_PLUGIN_TOKEN") // ditto
+	token := Env("MARQUEE_EXTENSION_TOKEN", Env("MARQUEE_PLUGIN_TOKEN", ""))
+	if token == "" && !strings.EqualFold(Env("MARQUEE_EXTENSION_INSECURE", ""), "true") {
+		log.Error("no token: set MARQUEE_EXTENSION_TOKEN (the server sends the same value), or MARQUEE_EXTENSION_INSECURE=true", "extension", name)
+		os.Exit(2)
 	}
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { Fail(w, http.StatusNotFound, "not found") })
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -1,5 +1,5 @@
 # Builds any one extension: docker build --build-arg EXTENSION=radarr -t marquee-extension-radarr .
-FROM golang:1.24 AS build
+FROM golang:1.26 AS build
 ARG EXTENSION
 ARG PLUGIN
 WORKDIR /src

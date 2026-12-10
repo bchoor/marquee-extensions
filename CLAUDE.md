@@ -8,4 +8,4 @@
 - **Neutral field names.** Nothing an extension answers and the app shows may carry a protocol or service word. A release's `source` field may carry an indexer's display name as data.
 - **Public repo.** Nothing from the private marquee-extensions-private repo may be copied in.
 - **GPL-3.0-or-later** for all code, as marquee-server (see LICENSE). The extensions are ported from marquee-server's own code.
-- Check each extension's token handling: when `MARQUEE_EXTENSION_TOKEN` is set, every route refuses a call without a matching `X-Marquee-Extension-Token`.
+- Check each extension's token handling: an extension will not start without `MARQUEE_EXTENSION_TOKEN` (or the older `MARQUEE_PLUGIN_TOKEN`), and every route refuses a call without a matching `X-Marquee-Extension-Token` (or `X-Marquee-Plugin-Token`).
